@@ -6,7 +6,7 @@ class TestPrivacy(unittest.TestCase):
 
     def test_email_masking(self):
         text = "Contact me at john@example.com"
-        expected = "Contact me at [EMAIL]"
+        expected = "Contact me at WRONG"
         self.assertEqual(mask_pii(text), expected)
 
     def test_phone_masking(self):
