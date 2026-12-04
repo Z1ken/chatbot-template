@@ -1,0 +1,40 @@
+name: AI Governance Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Check risk register
+        run: test -f governance/risk-register.csv
+
+      - name: Check AI governance policy
+        run: test -f governance/ai-governance-policy.md
+
+      - name: Check Python syntax
+        run: python -m compileall app streamlit_app.py
+
+      - name: Test PII Protection
+        run: python -m unittest discover -s tests -p "test_privacy.py" -v
+
+      - name: Test Human Oversight
+        run: python -m unittest discover -s tests -p "test_human_review.py" -v
+
+      - name: Test Audit Logging
+        run: python -m unittest discover -s tests -p "test_audit_logging.py" -v
