@@ -1,0 +1,7 @@
+Risk ID,Risk Description,Likelihood,Impact,Risk Level,Mitigation Strategy,Responsible Owner
+R01,Prompt Injection,High,High,High,Input validation and prompt restrictions,AI Developer
+R02,Sensitive Information Disclosure,High,High,High,PII detection and masking,Security Officer
+R03,Incorrect AI Responses,Medium,High,High,Human review and response verification,AI Developer
+R04,Lack of Human Oversight,High,High,High,Human review for sensitive decisions,AI Governance Manager
+R05,Unauthorized Data Access,Medium,High,High,Access control and secure API key handling,Security Officer
+R06,Insufficient Audit Logging,Medium,Medium,Medium,Implement audit logging,System Administrator
